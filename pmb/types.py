@@ -141,6 +141,17 @@ RunOutputType = RunOutputTypeDefault | RunOutputTypePopen
 RunReturnType = str | int | subprocess.Popen[bytes]
 PathString = Path | str
 Env = dict[str, PathString]
+ActionFlasher = Literal[
+    "boot",
+    "flash_kernel",
+    "flash_rootfs",
+    "flash_vbmeta",
+    "flash_dtbo",
+    "flash_lk2nd",
+    "list_flavors",
+    "list_devices",
+    "sideload",
+]
 ActionKConfig = Literal["check", "edit", "migrate", "generate"]
 
 # These types are not definitive / API, they exist to describe the current
@@ -178,7 +189,7 @@ class Bootimg(TypedDict):
 # Property list generated with:
 # $ rg --vimgrep "((^|\s)args\.\w+)" --only-matching | cut -d"." -f3 | sort | uniq
 class PmbArgs(Namespace):
-    action_flasher: str
+    action_flasher: ActionFlasher
     action_initfs: str
     action_kconfig: ActionKConfig
     action_netboot: str
