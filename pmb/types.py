@@ -143,6 +143,7 @@ PathString = Path | str
 Env = dict[str, PathString]
 ActionFlasher = Literal[
     "boot",
+    "flash",
     "flash_kernel",
     "flash_rootfs",
     "flash_vbmeta",
