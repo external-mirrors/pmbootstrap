@@ -529,11 +529,8 @@ def packages(
 
     # Process the packages we've been asked to build, queuing up any
     # dependencies that need building as well as the package itself
-    all_dependencies: list[str] = []
     for pkgname in pkgnames:
-        all_dependencies += process_package(
-            context, queue_build, pkgname, arch, force, src is not None
-        )
+        process_package(context, queue_build, pkgname, arch, force, src is not None)
 
     # If any of our common build packages need to be built and are missing, then add them
     # to the queue so they're built first. This is necessary so that our abuild fork is
@@ -620,8 +617,9 @@ def packages(
         if pmb.build.init(buildchroot):
             pmb.build.other.configure_abuild(buildchroot)
             pmb.build.other.configure_ccache(buildchroot)
-            if "rust" in all_dependencies or "cargo" in all_dependencies:
-                pmb.chroot.apk.install(["sccache"], buildchroot)
+
+        if "rust" in pkg_depends or "cargo" in pkg_depends:
+            pmb.chroot.apk.install(["sccache"], buildchroot)
 
         if (strict or cross != prev_cross) and cross.enabled():
             pmb.build.init_compiler(context, pkg_depends, cross, pkg_arch)
