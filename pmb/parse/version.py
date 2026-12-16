@@ -210,6 +210,16 @@ def compare(a_version: str, b_version: str, fuzzy: bool = False) -> int:
 
     C equivalent: apk_version_compare_blob_fuzzy()
     """
+    # 'next' is a special version string that is used for linux-next
+    # 'next' is a higher version than anything except 'next', which it is
+    # equal to
+    if a_version == "next" and b_version == "next":
+        return 0
+    elif a_version == "next":
+        return 1
+    elif b_version == "next":
+        return -1
+
     # Defaults
     a_token = Token.DIGIT
     b_token = Token.DIGIT

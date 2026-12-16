@@ -406,6 +406,15 @@ def create_fragment_from_rules(apkbuild: Apkbuild, rules: dict[str, dict], arch:
     """
     pkgver = apkbuild["pkgver"]
 
+    # linux-next is special because it's version is a lie, a 7.4.0-rc1 -next is
+    # closer to 7.5 than to 7.4, but we don't want to treat it as such because
+    # it might change at any time. linux-next specific configs should be clearly
+    # marked as such
+    is_next = apkbuild["pkgname"] == "linux-next"
+    if is_next:
+        # This will let us write rules with version matches like "<next"
+        pkgver = "next"
+
     fragment_lines: list[str] = []
 
     # Process each category

@@ -53,6 +53,7 @@ def mock_kconfigcheck(monkeypatch: MonkeyPatch) -> None:
 def test_create_pmos_fragment_basic(mock_kconfigcheck: None) -> None:
     """Test fragment generation from kconfigcheck rules."""
     apkbuild: Apkbuild = {
+        "pkgname": "linux-nura",
         "pkgver": "6.6.0",
         "options": ["pmb:kconfigcheck-community"],
     }
@@ -72,6 +73,7 @@ def test_create_pmos_fragment_basic(mock_kconfigcheck: None) -> None:
 def test_create_pmos_fragment_version_filtering(mock_kconfigcheck: None) -> None:
     """Test that version constraints are respected."""
     apkbuild: Apkbuild = {
+        "pkgname": "linux-nura",
         "pkgver": "5.15.0",  # Below 6.0
         "options": ["pmb:kconfigcheck-community"],
     }
@@ -88,6 +90,7 @@ def test_create_pmos_fragment_version_filtering(mock_kconfigcheck: None) -> None
 def test_create_pmos_fragment_arch_filtering(mock_kconfigcheck: None) -> None:
     """Test that arch constraints are respected."""
     apkbuild: Apkbuild = {
+        "pkgname": "linux-nura",
         "pkgver": "6.6.0",
         "options": ["pmb:kconfigcheck-community"],
     }
@@ -104,6 +107,7 @@ def test_create_pmos_fragment_arch_filtering(mock_kconfigcheck: None) -> None:
 def test_create_pmos_fragment_match_multiple(mock_kconfigcheck: None) -> None:
     """Test that multiple category requirements are respected."""
     apkbuild: Apkbuild = {
+        "pkgname": "linux-nura",
         "pkgver": "6.6.0",
         "options": ["pmb:kconfigcheck-community", "pmb:kconfigcheck-uefi"],
     }

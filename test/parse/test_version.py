@@ -16,6 +16,9 @@ def test_compare() -> None:
     assert compare("1.2.0", "1.1.99") == 1
     assert compare("9999_alpha1", "9999") == -1
     assert compare("2024.01_rc4", "2024.01_rc5") == -1
+    assert compare("next", "7.4.0_rc1") == 1
+    assert compare("3.10.0", "next") == -1
+    assert compare("next", "next") == 0
 
 
 def test_get_token() -> None:
