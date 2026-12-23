@@ -18,7 +18,7 @@ def pkgrepo_paths(with_extra_repos: WithExtraRepos = WithExtraRepos.DEFAULT) -> 
     paths = [config.aports]
     with_systemd = False
 
-    if paths[0] == Path("."):
+    if paths[0] == Path():
         raise RuntimeError("No package repositories specified?")
 
     match with_extra_repos:

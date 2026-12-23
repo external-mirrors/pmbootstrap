@@ -159,7 +159,7 @@ def run_abuild(
     # development, making it easy to quickly sideload a new kernel or pmbootstrap
     # to create a boot image.
 
-    pmb.helpers.mount.bind(Path("."), chroot / "mnt/linux")
+    pmb.helpers.mount.bind(Path(), chroot / "mnt/linux")
 
     if kbuild_out:
         overmount_makefile(context, kbuild_out)
